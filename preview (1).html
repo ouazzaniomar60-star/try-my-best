@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les Amis - Moroccan Coffee Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif;scroll-behavior:smooth}
+body{background:#f8f5f0;color:#333}
+header{background:#5a3421;color:#fff;padding:20px 8%;display:flex;justify-content:space-between;align-items:center;position:fixed;width:100%;z-index:1000}
+header h1{font-family:Cinzel;font-size:28px}
+nav a{color:#fff;margin-left:20px;text-decoration:none;font-weight:500}
+nav a:hover{color:#f4c27a}
+.lang-btn{background:#f4c27a;border:none;padding:5px 10px;border-radius:5px;cursor:pointer;margin-left:15px}
+.hero{height:100vh;background:url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085') center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff}
+.hero h2{font-size:50px;background:rgba(0,0,0,0.5);padding:20px;border-radius:10px}
+section{padding:100px 8%;text-align:center}
+section h2{font-size:36px;margin-bottom:30px;color:#5a3421;font-family:Cinzel}
+.menu-grid,.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:25px}
+.card{background:#fff;padding:25px;border-radius:15px;box-shadow:0 5px 15px rgba(0,0,0,0.1);transition:.3s}
+.card:hover{transform:translateY(-10px)}
+.gallery img{width:100%;border-radius:15px;height:250px;object-fit:cover}
+form{max-width:500px;margin:auto;display:flex;flex-direction:column;gap:15px}
+input,button{padding:12px;border-radius:8px;border:1px solid #ccc}
+button{background:#5a3421;color:#fff;border:none;cursor:pointer;font-weight:600}
+button:hover{background:#f4c27a;color:#000}
+.contact{background:#5a3421;color:#fff}
+footer{background:#3a2114;color:#fff;text-align:center;padding:20px}
+@media(max-width:768px){.hero h2{font-size:28px}}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Les Amis</h1>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#reservation">Reservation</a>
+    <a href="#contact">Contact</a>
+    <button class="lang-btn" onclick="toggleLanguage()">FR</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <h2 id="heroText">Authentic Moroccan Coffee Experience ☕</h2>
+</div>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p id="aboutText">
+    Les Amis is a cozy Moroccan coffee shop where friends gather to enjoy
+    traditional coffee, mint tea and delicious pastries in a warm atmosphere.
+  </p>
+</section>
+
+<section id="menu">
+  <h2>Our Menu</h2>
+  <div class="menu-grid">
+    <div class="card"><h3>Moroccan Coffee</h3><p>Rich traditional flavor.</p></div>
+    <div class="card"><h3>Mint Tea</h3><p>Fresh authentic atay.</p></div>
+    <div class="card"><h3>Chebakia</h3><p>Traditional sweet pastry.</p></div>
+    <div class="card"><h3>Fresh Juices</h3><p>Orange, avocado & seasonal fruits.</p></div>
+  </div>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31">
+    <img src="https://images.unsplash.com/photo-1527169402691-feff5539e52c">
+  </div>
+</section>
+
+<section id="reservation">
+  <h2>Book a Table</h2>
+  <form onsubmit="reserve(event)">
+    <input type="text" placeholder="Your Name" required>
+    <input type="number" placeholder="Number of Guests" required>
+    <input type="date" required>
+    <input type="time" required>
+    <button type="submit">Reserve Now</button>
+  </form>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Contact Us</h2>
+  <p>📍 Fes, Morocco</p>
+  <p>📞 +212 6 00 00 00 00</p>
+  <p>📧 contact@lesamis.ma</p>
+</section>
+
+<footer>
+  © 2026 Les Amis | All Rights Reserved
+</footer>
+
+<script>
+function reserve(e){
+  e.preventDefault();
+  alert("Reservation request sent! We will contact you soon.");
+}
+
+let french = false;
+function toggleLanguage(){
+  french = !french;
+  if(french){
+    document.getElementById("heroText").innerText = "Expérience Authentique du Café Marocain ☕";
+    document.getElementById("aboutText").innerText =
+    "Les Amis est un café marocain chaleureux où les amis se réunissent pour savourer le café traditionnel, le thé à la menthe et des pâtisseries délicieuses.";
+  } else {
+    document.getElementById("heroText").innerText = "Authentic Moroccan Coffee Experience ☕";
+    document.getElementById("aboutText").innerText =
+    "Les Amis is a cozy Moroccan coffee shop where friends gather to enjoy traditional coffee, mint tea and delicious pastries in a warm atmosphere.";
+  }
+}
+</script>
+
+</body>
+</html>
